@@ -274,7 +274,7 @@ The application uses REST-style endpoints for communication between the frontend
 | GET | `/api/health` | Checks whether the server is running. |
 | GET | `/api/products` | Retrieves the inventory. |
 | POST | `/api/products` | Validates and adds a product. |
-| DELETE | `/api/products/:id` | Deletes a product by its ID, if implemented in the deployed backend. |
+| DELETE | `/api/products/:id` | Deletes a product by its ID. |
 
 ### GET — Retrieve Products
 
@@ -337,11 +337,13 @@ Request:
 DELETE /api/products/1
 ```
 
-This operation removes the product with the specified ID if the delete endpoint is implemented and enabled in the deployed version.
+This route removes the product with the specified ID. It returns `400` for an invalid ID and `404` for a valid ID that does not match a product.
 
 ---
 
 ## 🧪 Testing
+
+Start with `GET /api/health`, then `GET /api/products`. A successful health response confirms the server is responding, not that GitHub storage is configured. Use a separate test inventory for the write checks below; every successful write updates the configured repository’s JSON file.
 
 The application should be tested with both valid and invalid input.
 
